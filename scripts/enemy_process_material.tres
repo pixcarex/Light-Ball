@@ -1,0 +1,33 @@
+[gd_resource type="ParticleProcessMaterial" load_steps=5 format=3 uid="uid://cx761760b4nib"]
+
+[sub_resource type="Curve" id="Curve_ur7pv"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.970588, 0.988764), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_y4r1p"]
+texture_mode = 1
+curve = SubResource("Curve_ur7pv")
+
+[sub_resource type="Gradient" id="Gradient_oqbus"]
+offsets = PackedFloat32Array(0, 0.150235, 0.504695, 0.972727)
+colors = PackedColorArray(0.788235, 0.8, 0.631373, 1, 0.556863, 0.627451, 0.568627, 1, 0.388235, 0.470588, 0.490196, 1, 0.556863, 0.627451, 0.568627, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cf3yg"]
+gradient = SubResource("Gradient_oqbus")
+
+[resource]
+particle_flag_rotate_y = true
+particle_flag_disable_z = true
+angle_min = -90.0
+angle_max = 90.0
+inherit_velocity_ratio = 0.2
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 0, 0)
+scale_min = 50.0
+scale_max = 100.0
+color = Color(0.81, 0.81, 0.81, 1)
+color_ramp = SubResource("GradientTexture1D_cf3yg")
+alpha_curve = SubResource("CurveTexture_y4r1p")

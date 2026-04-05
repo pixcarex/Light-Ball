@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://yxht641vjygo"]
+
+[ext_resource type="Script" uid="uid://cgdy7gkbif8w1" path="res://scripts/enemy.gd" id="1_4ra3w"]
+[ext_resource type="Material" uid="uid://cje7lkpquuwtu" path="res://scripts/enemy_shader_material.tres" id="1_md0e3"]
+[ext_resource type="Material" uid="uid://cx761760b4nib" path="res://scripts/enemy_process_material.tres" id="2_4ra3w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5uy6h"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4ra3w"]
+radius = 17.0294
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
+script = ExtResource("1_4ra3w")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+material = ExtResource("1_md0e3")
+amount = 50
+lifetime = 2.0
+process_material = ExtResource("2_4ra3w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_5uy6h")
+disabled = true
+
+[node name="deathTimer" type="Timer" parent="."]
+wait_time = 10.0
+
+[node name="playerDetectArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="playerDetectArea"]
+shape = SubResource("CircleShape2D_4ra3w")
+
+[connection signal="timeout" from="deathTimer" to="." method="_on_death_timer_timeout"]
+[connection signal="body_entered" from="playerDetectArea" to="." method="_on_player_detect_area_body_entered"]

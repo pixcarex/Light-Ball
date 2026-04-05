@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://cxr0uryqmjyru"]
+
+[ext_resource type="Shader" uid="uid://bxhp6ck2vgdk1" path="res://scripts/fuel_shader.tres" id="1_l66x5"]
+[ext_resource type="Texture2D" uid="uid://0hxf4uc2h10u" path="res://assets/flame.png" id="2_c5iku"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tuyoq"]
+noise_type = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fjrip"]
+noise = SubResource("FastNoiseLite_tuyoq")
+
+[resource]
+shader = ExtResource("1_l66x5")
+shader_parameter/Dissolver_Texture = SubResource("NoiseTexture2D_fjrip")
+shader_parameter/Flame_texture = ExtResource("2_c5iku")

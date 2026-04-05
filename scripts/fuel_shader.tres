@@ -1,0 +1,90 @@
+[gd_resource type="VisualShader" load_steps=8 format=3 uid="uid://bxhp6ck2vgdk1"]
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_ts8kp"]
+parameter_name = "Dissolver_Texture"
+texture_type = 1
+texture_repeat = 1
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_u2dhw"]
+expanded_output_ports = [0]
+source = 5
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_1cdfr"]
+output_port_for_preview = 0
+default_input_values = [0, 0.025, 1, 1.0, 2, 0.5]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_vbeto"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_strd7"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_shdcd"]
+parameter_name = "Flame_texture"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_dxvpr"]
+expanded_output_ports = [0]
+source = 5
+
+[resource]
+code = "shader_type canvas_item;
+render_mode blend_mix, light_only;
+
+uniform sampler2D Dissolver_Texture : source_color, repeat_enable;
+uniform sampler2D Flame_texture;
+
+
+
+void fragment() {
+// Input:5
+	vec4 n_out5p0 = COLOR;
+	float n_out5p4 = n_out5p0.a;
+
+
+	vec4 n_out3p0;
+// Texture2D:3
+	n_out3p0 = texture(Dissolver_Texture, UV);
+	float n_out3p1 = n_out3p0.r;
+
+
+// SmoothStep:4
+	float n_in4p1 = 1.00000;
+	float n_out4p0 = smoothstep(n_out5p4, n_in4p1, n_out3p1);
+
+
+	vec4 n_out8p0;
+// Texture2D:8
+	n_out8p0 = texture(Flame_texture, UV);
+	float n_out8p1 = n_out8p0.r;
+
+
+// FloatOp:6
+	float n_out6p0 = n_out4p0 * n_out8p1;
+
+
+// Output:0
+	COLOR.rgb = vec3(n_out5p0.xyz);
+	COLOR.a = n_out6p0;
+
+
+}
+"
+mode = 1
+flags/light_only = true
+nodes/fragment/0/position = Vector2(1260, 300)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture2DParameter_ts8kp")
+nodes/fragment/2/position = Vector2(40, 140)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture_u2dhw")
+nodes/fragment/3/position = Vector2(420, 300)
+nodes/fragment/4/node = SubResource("VisualShaderNodeSmoothStep_1cdfr")
+nodes/fragment/4/position = Vector2(760, 220)
+nodes/fragment/5/node = SubResource("VisualShaderNodeInput_vbeto")
+nodes/fragment/5/position = Vector2(380, 40)
+nodes/fragment/6/node = SubResource("VisualShaderNodeFloatOp_strd7")
+nodes/fragment/6/position = Vector2(1012, 359)
+nodes/fragment/7/node = SubResource("VisualShaderNodeTexture2DParameter_shdcd")
+nodes/fragment/7/position = Vector2(100, 520)
+nodes/fragment/8/node = SubResource("VisualShaderNodeTexture_dxvpr")
+nodes/fragment/8/position = Vector2(420, 560)
+nodes/fragment/connections = PackedInt32Array(2, 0, 3, 2, 3, 1, 4, 2, 5, 4, 4, 0, 4, 0, 6, 0, 7, 0, 8, 2, 8, 1, 6, 1, 6, 0, 0, 1, 5, 0, 0, 0)
